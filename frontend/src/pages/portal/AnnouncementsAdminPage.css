@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Announcement administration
+   ========================================================================== */
+
+.ann-count {
+  margin: 0 0 var(--space-4);
+  max-width: none;
+  color: var(--color-text-secondary);
+}
+
+.ann-title {
+  display: block;
+  color: var(--color-navy-800);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+}
+
+.ann-summary {
+  display: block;
+  margin-top: var(--space-1);
+  /* Keeps a long summary from stretching the row. */
+  max-width: 46ch;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.ann-author {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Publication state. A draft is not merely "inactive": it is invisible to
+   the public, so it is marked distinctly rather than just greyed. */
+.ann-status {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border: var(--border-width) solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.ann-status--published {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.ann-status--draft {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}

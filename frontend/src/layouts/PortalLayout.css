@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Portal layout - sidebar, top bar, content area
+   ========================================================================== */
+
+.portal {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-bg-surface);
+}
+
+.portal__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.portal__main {
+  flex: 1;
+  padding: var(--space-6) var(--space-4) var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .portal__main {
+    padding: var(--space-8) var(--space-8) var(--space-12);
+  }
+}
+
+/* ---------------------------------------------------------------- Sidebar */
+
+.portal-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  background-color: var(--color-navy-800);
+  border-right: var(--border-width) solid var(--color-navy-900);
+  color: var(--color-text-inverse);
+}
+
+.portal-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-navy-600);
+}
+
+.portal-sidebar__brand img {
+  flex-shrink: 0;
+  /* The seal is navy on white, so it needs a light plate on the dark bar. */
+  background-color: var(--color-white);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.portal-sidebar__name {
+  display: block;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.portal-sidebar__sub {
+  display: block;
+  color: var(--color-navy-100);
+  font-size: var(--font-size-sm);
+}
+
+.portal-sidebar__nav {
+  flex: 1;
+  padding: var(--space-4) 0;
+  overflow-y: auto;
+}
+
+.portal-sidebar__section + .portal-sidebar__section {
+  margin-top: var(--space-5);
+}
+
+.portal-sidebar__heading {
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-5);
+  color: var(--color-navy-100);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.portal-sidebar__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portal-sidebar__list li {
+  margin: 0;
+}
+
+.portal-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  /* Reserved so the active marker does not shift the label. */
+  border-left: var(--border-accent) solid transparent;
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.portal-sidebar__link:hover {
+  background-color: var(--color-navy-600);
+  color: var(--color-text-inverse);
+}
+
+.portal-sidebar__link.is-active {
+  background-color: var(--color-navy-600);
+  border-left-color: var(--color-gold-500);
+  font-weight: var(--font-weight-semibold);
+}
+
+.portal-sidebar__link:focus-visible {
+  outline-color: var(--color-white);
+  outline-offset: -3px;
+}
+
+.portal-sidebar__foot {
+  padding: var(--space-4) var(--space-5);
+  border-top: var(--border-width) solid var(--color-navy-600);
+}
+
+.portal-sidebar__public {
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+}
+
+.portal-sidebar__public:hover {
+  color: var(--color-gold-500);
+}
+
+/* ---------------------------------------------------------------- Top bar */
+
+.portal-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-white);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .portal-topbar {
+    padding-inline: var(--space-8);
+  }
+}
+
+.portal-topbar__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-navy-800);
+}
+
+.portal-topbar__toggle:hover {
+  background-color: var(--color-navy-50);
+}
+
+.portal-topbar__account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* Pushes the sign-out button to the far right. */
+  margin-right: auto;
+}
+
+.portal-topbar__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  background-color: var(--color-navy-800);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.portal-topbar__details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.portal-topbar__name {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.portal-topbar__role {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ------------------------------------------------------- Collapsed drawer */
+
+@media (max-width: 1023px) {
+  .portal-sidebar {
+    position: fixed;
+    z-index: var(--z-dropdown);
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+  }
+
+  .portal-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .portal__scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sticky);
+    background-color: rgba(15, 36, 64, 0.5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-topbar__toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .portal-topbar__details {
+    display: none;
+  }
+}
+
+/* A printed record should not carry the portal chrome. */
+@media print {
+  .portal-sidebar,
+  .portal-topbar {
+    display: none !important;
+  }
+
+  .portal__main {
+    padding: 0 !important;
+  }
+}
+
+/* ------------------------------------------------- Account link (top bar) */
+
+.portal-topbar__account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-navy-800);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.portal-topbar__account-link:hover {
+  background-color: var(--color-navy-50);
+  color: var(--color-navy-800);
+}
+
+.portal-topbar__account-link.is-active {
+  background-color: var(--color-navy-800);
+  border-color: var(--color-navy-800);
+  color: var(--color-text-inverse);
+}
+
+/* Below tablet the top bar keeps the icons but drops their labels. */
+@media (max-width: 900px) {
+  .portal-topbar__account-text {
+    display: none;
+  }
+
+  .portal-topbar__account-link {
+    padding-inline: var(--space-3);
+  }
+}
+
+/* The agency logo replaces the initials plate in the top bar when one has
+   been uploaded. */
+.portal-topbar__logo {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}

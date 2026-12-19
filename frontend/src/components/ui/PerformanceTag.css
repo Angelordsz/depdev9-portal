@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Performance tag - the four bands as a status chip
+   ========================================================================== */
+
+.perf-tag {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border: var(--border-width) solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Matches the swatch colours in PerformanceSummary; all four pass AA as
+   text on their own background. */
+.perf-tag--above {
+  background-color: #e8f5ef;
+  color: #0f7a4d;
+}
+
+.perf-tag--on {
+  background-color: #eaf0f9;
+  color: #1b4e9b;
+}
+
+.perf-tag--below {
+  background-color: #fdf3e7;
+  color: #b45309;
+}
+
+.perf-tag--no-data {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-700);
+}
+
+@media print {
+  .perf-tag {
+    border: 0.5pt solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

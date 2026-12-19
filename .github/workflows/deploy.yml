@@ -1,0 +1,68 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Lets the site be redeployed from the Actions tab without a new commit.
+  workflow_dispatch:
+
+# Grants the workflow the token scopes the Pages deployment needs.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A newer push supersedes a running deploy rather than queueing behind it.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          # The project site lives at /<repo>/, not at the domain root.
+          # Webpack prefixes every asset URL with this and hands the same
+          # value to the router as its basename.
+          PUBLIC_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - name: Mark as a preview
+        run: |
+          for f in dist/index.html dist/404.html; do
+            sed -i 's|<head>|<head><meta name=robots content="noindex,nofollow">|; s|</body>|<div style="position:fixed;right:8px;bottom:8px;z-index:9999;padding:6px 10px;background:#b45309;color:#fff;font:600 12px sans-serif;border-radius:4px;pointer-events:none">PREVIEW - sample data, not an official site</div></body>|' "$f"
+          done
+
+      - name: Disable Jekyll processing
+        run: touch dist/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

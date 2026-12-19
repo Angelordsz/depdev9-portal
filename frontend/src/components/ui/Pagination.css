@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.pagination__status {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination__list li {
+  margin: 0;
+}
+
+.pagination__page,
+.pagination__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination__page:hover:not(.is-current),
+.pagination__step:hover:not(:disabled) {
+  background-color: var(--color-navy-50);
+  border-color: var(--color-navy-800);
+}
+
+.pagination__page.is-current {
+  background-color: var(--color-navy-800);
+  border-color: var(--color-navy-800);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-bold);
+}
+
+.pagination__step:disabled {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-400);
+  color: var(--color-text-muted);
+}
+
+.pagination__gap {
+  padding: 0 var(--space-1);
+  color: var(--color-text-muted);
+}
+
+/* On small screens the numbered pages would wrap badly; keep only the
+   previous/next steps and the status line. */
+@media (max-width: 560px) {
+  .pagination__page:not(.is-current),
+  .pagination__gap {
+    display: none;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+
+  .pagination__status {
+    width: 100%;
+    text-align: center;
+  }
+}

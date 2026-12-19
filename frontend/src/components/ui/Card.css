@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Card / panel
+   ========================================================================== */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.card__action {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+}
+
+.card__body {
+  flex: 1;
+  padding: var(--space-5);
+}
+
+.card__body > :last-child {
+  margin-bottom: 0;
+}
+
+.card__footer {
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-gray-50);
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+/* Compact variant for dense grids. */
+.card--compact .card__body {
+  padding: var(--space-4);
+}
+
+/* A card that is entirely a link target (announcement teaser, quick link).
+   The border darkens on hover; nothing moves or lifts. */
+.card--linked:hover {
+  border-color: var(--color-navy-800);
+}
+
+.card--linked:focus-within {
+  border-color: var(--color-navy-800);
+}
+
+/* ---------------------------------------------------------- Statistic
+   Used on the dashboard and the public data page. */
+.stat {
+  padding: var(--space-5);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  /* The top rule is what distinguishes one statistic group from another. */
+  border-top: var(--border-accent) solid var(--color-navy-800);
+  border-radius: var(--radius-md);
+}
+
+.stat--approved { border-top-color: var(--color-success); }
+.stat--submitted { border-top-color: var(--color-info); }
+.stat--review { border-top-color: var(--color-warning); }
+.stat--returned { border-top-color: var(--color-error); }
+
+.stat__value {
+  display: block;
+  color: var(--color-navy-800);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.stat__label {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.stat__meta {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

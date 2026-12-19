@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Alert / notice
+   --------------------------------------------------------------------------
+   A left accent bar plus a solid border, rather than a coloured floating
+   card. Colour is never the only signal: each variant has its own icon.
+   ========================================================================== */
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: var(--border-width) solid;
+  border-left-width: var(--border-accent);
+  border-radius: var(--radius-md);
+}
+
+.alert__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  /* Optically centres the icon against the first line of text. */
+  margin-top: 1px;
+}
+
+.alert__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert__title {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.alert__content {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+}
+
+.alert__content > :last-child {
+  margin-bottom: 0;
+}
+
+.alert__content p {
+  font-size: var(--font-size-base);
+}
+
+.alert__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  color: inherit;
+}
+
+.alert__dismiss:hover {
+  border-color: currentColor;
+}
+
+/* ------------------------------------------------------------- Variants */
+
+.alert--info {
+  background-color: var(--color-info-bg);
+  border-color: var(--color-info-border);
+  border-left-color: var(--color-info);
+  color: var(--color-info);
+}
+
+.alert--success {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  border-left-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.alert--warning {
+  background-color: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  border-left-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.alert--error {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+  border-left-color: var(--color-error);
+  color: var(--color-error);
+}
+
+/* Body copy stays at full-contrast neutral; only the heading and icon
+   carry the variant colour, which keeps long notices comfortable to read. */
+.alert__content {
+  color: var(--color-text);
+}

@@ -1,0 +1,194 @@
+/* ==========================================================================
+   DEPDev Region IX - Design Tokens
+   --------------------------------------------------------------------------
+   Single source of truth for colour, type, spacing, borders and elevation.
+   Every value below is used through a var() reference; no component file
+   should introduce a raw hex value or a magic pixel number.
+
+   Contrast: every foreground/background pair defined here was verified
+   against WCAG 2.1 AA (4.5:1 for text, 3:1 for control borders and
+   graphical objects). See README.md for the verification table.
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------- COLOUR
+     Institutional navy drawn from the DEPDev seal, with the agency gold
+     retained as a non-text accent only. */
+
+  --color-navy-900: #0a1a2f;
+  --color-navy-800: #0f2440; /* primary  - 15.59:1 on white */
+  --color-navy-700: #163254;
+  --color-navy-600: #1b3a5c; /* hover    - 11.63:1 on white */
+  --color-navy-500: #24507d;
+  --color-navy-100: #dde5ef;
+  --color-navy-50:  #eef3f9;
+
+  /* Gold: decorative rules and underlines only. At 3.50:1 on white it meets
+     the 3:1 graphical-object minimum but NOT the 4.5:1 text minimum, so it
+     must never carry body copy. Use --color-gold-text where gold text is
+     unavoidable. */
+  --color-gold-500: #c9a84c; /* 6.82:1 on navy - masthead rule */
+  --color-gold-600: #a68523; /* 3.50:1 on white - rules, not text */
+  --color-gold-text: #8a6e1c; /* 4.85:1 on white - AA text */
+  --color-gold-50: #f7f0da;
+
+  /* Neutral scale */
+  --color-white: #ffffff;
+  --color-gray-50:  #f8f9fa;
+  --color-gray-100: #f4f6f8; /* page surface */
+  --color-gray-200: #eceff2;
+  --color-gray-300: #e4e7ec;
+  --color-gray-400: #d0d5dd; /* decorative divider */
+  --color-gray-500: #767e8a; /* control border - 4.10:1 on white */
+  --color-gray-600: #5c6672; /* muted text    - 5.84:1 on white */
+  --color-gray-700: #4b5563; /* secondary text- 7.56:1 on white */
+  --color-gray-800: #344054;
+  --color-gray-900: #1f2937; /* body text     - 14.68:1 on white */
+
+  /* Semantic */
+  --color-success: #0f7a4d;
+  --color-success-bg: #e8f5ef;
+  --color-success-border: #9dcdb8;
+
+  --color-warning: #b45309;
+  --color-warning-bg: #fdf3e7;
+  --color-warning-border: #e8c49a;
+
+  --color-error: #b42318;
+  --color-error-bg: #fdeceb;
+  --color-error-border: #e7a9a4;
+
+  --color-info: #1b4e9b;
+  --color-info-bg: #eaf0f9;
+  --color-info-border: #a8bedd;
+
+  /* Applied roles */
+  --color-text: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-700);
+  --color-text-muted: var(--color-gray-600);
+  --color-text-inverse: var(--color-white);
+  --color-link: #1b4e9b;
+  --color-link-hover: var(--color-navy-800);
+  --color-link-visited: #5b3a8e;
+
+  --color-bg: var(--color-white);
+  --color-bg-surface: var(--color-gray-100);
+  --color-bg-raised: var(--color-white);
+
+  --color-border: var(--color-gray-400);         /* dividers, table rules */
+  --color-border-strong: var(--color-gray-500);  /* inputs, controls - 3:1+ */
+  --color-border-heavy: var(--color-gray-800);
+
+  /* Workflow status - paired bg/fg/border, all AA on their own background */
+  --status-approved-fg: #0f7a4d;
+  --status-approved-bg: #e8f5ef;
+  --status-submitted-fg: #1b4e9b;
+  --status-submitted-bg: #eaf0f9;
+  --status-review-fg: #b45309;
+  --status-review-bg: #fdf3e7;
+  --status-returned-fg: #b42318;
+  --status-returned-bg: #fdeceb;
+  --status-draft-fg: #4b5563;
+  --status-draft-bg: #eceff2;
+
+  /* ------------------------------------------------------------ TYPOGRAPHY
+     System stack: no network request, no licensing question for government
+     use, and near-identical metrics across Chrome, Edge, Firefox, Safari.
+     Swapping to a self-hosted Public Sans later is a change to this one
+     line plus an @font-face block. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas,
+    "Liberation Mono", monospace;
+  /* Serif, used only for the masthead wordmark. The official department
+     identity sets the office name in a serif face with small capitals;
+     everything else on the site stays in the sans stack. */
+  --font-serif: "Georgia", "Times New Roman", "Liberation Serif", serif;
+
+  --font-size-xs: 0.75rem;    /* 12px - micro labels, never body */
+  --font-size-sm: 0.875rem;   /* 14px - table meta, captions */
+  --font-size-base: 1rem;     /* 16px - body minimum */
+  --font-size-md: 1.125rem;   /* 18px - lead paragraph */
+  --font-size-lg: 1.25rem;    /* 20px - h4 */
+  --font-size-xl: 1.5rem;     /* 24px - h3 */
+  --font-size-2xl: 1.875rem;  /* 30px - h2 */
+  --font-size-3xl: 2.25rem;   /* 36px - h1 */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.35;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.625;
+
+  --measure: 72ch; /* comfortable line length for running text */
+
+  /* --------------------------------------------------------------- SPACING
+     4px base scale. */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+
+  /* --------------------------------------------------- BORDERS AND RADIUS
+     Structure is carried by solid borders, not shadows. 4px is the hard
+     maximum radius for this project. */
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  --border-accent: 4px; /* left accent bar on notices */
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px; /* maximum */
+
+  /* ------------------------------------------------------------- ELEVATION
+     Only genuinely layered surfaces get a shadow: the modal and the
+     notification dropdown. Cards and panels use borders instead. */
+  --shadow-dropdown: 0 2px 6px rgba(15, 36, 64, 0.16);
+  --shadow-modal: 0 8px 24px rgba(15, 36, 64, 0.24);
+
+  /* ----------------------------------------------------------------- FOCUS
+     A single, highly visible focus treatment used everywhere. */
+  --focus-ring-width: 3px;
+  --focus-ring-color: #b45309;
+  --focus-ring-offset: 2px;
+
+  /* ---------------------------------------------------------------- LAYOUT */
+  --container-max: 1200px;
+  --container-narrow: 800px;
+  /* The header bands run wider than the reading column so the seal and the
+     statutory emblems sit near the edges of the page, as they do on the
+     department's own site, rather than floating in the middle. */
+  --container-header: 1680px;
+  --grid-columns: 12;
+  --grid-gutter: var(--space-6);
+  --sidebar-width: 260px;
+  --header-height: 64px;
+
+  /* ------------------------------------------------------------------ MISC */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 310;
+  --z-skiplink: 400;
+
+  --transition-fast: 120ms ease;
+  --transition-base: 180ms ease;
+}
+
+/* Breakpoints (documented here; media queries cannot read custom properties)
+     360px  small phone      - single column, stacked
+     768px  tablet           - 2 columns, mobile nav ends
+    1024px  small desktop    - sidebar appears, 3 columns
+    1440px  large desktop    - container caps at 1200px, margins grow      */

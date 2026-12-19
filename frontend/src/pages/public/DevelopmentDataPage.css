@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Development Data - RDP core indicator results matrix
+   ========================================================================== */
+
+/* ------------------------------------------------------------ Filter bar
+   Sits above the matrix so the table keeps the full page width: it has
+   eleven columns and needs the room. */
+
+.matrix-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-top: var(--border-accent) solid var(--color-navy-800);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 768px) {
+  .matrix-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .matrix-filters__search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .matrix-filters {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .matrix-filters__search {
+    grid-column: auto;
+  }
+}
+
+/* ------------------------------------------------------------ Search box */
+
+.search-input {
+  position: relative;
+}
+
+.search-input__icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search-input__control {
+  padding-left: calc(var(--space-3) * 2 + 18px);
+}
+
+.search-input__control::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* --------------------------------------------------------- Results bar */
+
+.data-results__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.data-results__count {
+  margin: 0;
+  max-width: none;
+  color: var(--color-text-secondary);
+}
+
+.data-results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------------------------------------------------------------- Matrix */
+
+.matrix-wrap {
+  width: 100%;
+  max-height: 80vh;
+  margin-bottom: var(--space-6);
+  overflow: auto;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-raised);
+  -webkit-overflow-scrolling: touch;
+}
+
+.matrix {
+  width: 100%;
+  min-width: 72rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.matrix__col-indicator {
+  width: 22rem;
+}
+
+.matrix__col-num {
+  width: 5.75rem;
+}
+
+.matrix__col-mov {
+  width: 9rem;
+}
+
+.matrix__col-agency {
+  width: 7.5rem;
+}
+
+/* Header: two rows, grouped like the printed RDP matrix. Sticky so the
+   year labels stay visible while scrolling a long chapter. */
+.matrix thead th {
+  position: sticky;
+  z-index: 2;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-navy-800);
+  border-right: var(--border-width) solid var(--color-navy-600);
+  border-bottom: var(--border-width) solid var(--color-navy-600);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.matrix thead tr:first-child th {
+  top: 0;
+}
+
+/* Second header row sits just below the first. */
+.matrix thead tr:nth-child(2) th {
+  top: 2.25rem;
+}
+
+.matrix thead th:last-child {
+  border-right: 0;
+}
+
+.matrix__h-indicator {
+  text-align: left !important;
+}
+
+.matrix__h-sub {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  opacity: 0.85;
+}
+
+.matrix__h-group {
+  height: 2.25rem;
+  background-color: var(--color-navy-700) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.matrix__h-group--target,
+.matrix__h-year--target {
+  background-color: var(--color-gold-600) !important;
+  color: var(--color-navy-900) !important;
+  border-color: var(--color-gold-500) !important;
+}
+
+.matrix__h-year {
+  background-color: var(--color-navy-600) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chapter and outcome group rows */
+.matrix__chapter th {
+  padding: var(--space-3);
+  background-color: var(--color-navy-50);
+  border-top: var(--border-width-thick) solid var(--color-navy-800);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-navy-800);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-align: left;
+}
+
+.matrix__outcome th {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-gold-50);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  font-style: italic;
+  text-align: left;
+}
+
+/* Indicator rows */
+.matrix__row th,
+.matrix__row td {
+  padding: var(--space-2) var(--space-3);
+  border-right: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border);
+  vertical-align: top;
+}
+
+.matrix__row td:last-child {
+  border-right: 0;
+}
+
+.matrix__row:hover th,
+.matrix__row:hover td {
+  background-color: var(--color-navy-50);
+}
+
+.matrix__indicator {
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+}
+
+.matrix__note {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.matrix__num {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrix__year {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.matrix__acc {
+  color: var(--color-navy-800);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The newest accomplishment year is the one people come to check. */
+.matrix__acc--latest {
+  background-color: var(--color-gray-50);
+}
+
+.matrix__target {
+  background-color: #fffdf5;
+}
+
+.matrix__target--span {
+  font-style: italic;
+}
+
+.matrix__mov,
+.matrix__agency {
+  color: var(--color-text-secondary);
+}
+
+.matrix__agency {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-800);
+}
+
+.matrix-nd {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+}
+
+/* ------------------------------------------------------------- Printing
+   The matrix is printed and attached to reports: controls are dropped,
+   the scroll box is released and the header repeats on each page. */
+@media print {
+  .matrix-filters,
+  .data-results__actions {
+    display: none !important;
+  }
+
+  .matrix-wrap {
+    max-height: none;
+    overflow: visible !important;
+    border: 0 !important;
+  }
+
+  .matrix {
+    min-width: 0 !important;
+    font-size: 7.5pt;
+  }
+
+  .matrix thead {
+    display: table-header-group;
+  }
+
+  .matrix thead th {
+    position: static;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  .matrix__row th,
+  .matrix__row td,
+  .matrix__chapter th,
+  .matrix__outcome th {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+  }
+
+  .matrix__row {
+    break-inside: avoid;
+  }
+
+  .matrix__col-indicator {
+    width: 30%;
+  }
+}

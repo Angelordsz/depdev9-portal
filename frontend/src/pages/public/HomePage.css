@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+
+/* ------------------------------------------------------------ Introduction
+   A flat, bordered band - no gradient, no background image, no animation. */
+.intro {
+  background-color: var(--color-white);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.intro__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  padding-block: var(--space-10);
+}
+
+@media (min-width: 1024px) {
+  .intro__inner {
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+}
+
+.intro__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+@media (min-width: 768px) {
+  .intro__title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+.intro__text {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+/* -------------------------------------------------------------- Summary */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--border-width);
+  margin: 0;
+  background-color: var(--color-border);
+  border: var(--border-width) solid var(--color-border);
+  border-top: var(--border-accent) solid var(--color-navy-800);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.summary__item {
+  padding: var(--space-4);
+  background-color: var(--color-white);
+}
+
+.summary__item--wide {
+  grid-column: 1 / -1;
+}
+
+.summary__label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.summary__value {
+  margin: var(--space-1) 0 0;
+  color: var(--color-navy-800);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.summary__value--text {
+  font-size: var(--font-size-lg);
+}
+
+/* ----------------------------------------------------------- Indicators */
+
+.indicator-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .indicator-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .indicator-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.indicator {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--space-5);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.indicator__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.indicator__agency {
+  color: var(--color-navy-800);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.indicator__name {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+.indicator__figures {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-3);
+}
+
+.indicator__figures dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.indicator__figures dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.indicator__actual {
+  color: var(--color-navy-800) !important;
+}
+
+/* Comparison meter. The numbers above already state the values, so the
+   track is aria-hidden and exists only as a visual aid; the rate is a
+   sibling of the track, not a child of it. */
+.indicator__meter {
+  /* Pushes the meter to the bottom so it lines up across cards whose
+     indicator names wrap to different heights. */
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.indicator__track {
+  height: 8px;
+  background-color: var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.indicator__fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.indicator__fill.is-met {
+  background-color: var(--color-success);
+}
+
+.indicator__fill.is-below {
+  background-color: var(--color-warning);
+}
+
+.indicator__rate {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.indicator__source {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* -------------------------------------------------------- Announcements */
+
+.announcement-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.announcement {
+  margin: 0;
+  padding: var(--space-5);
+}
+
+.announcement + .announcement {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.announcement__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.announcement__category {
+  padding: 1px var(--space-2);
+  background-color: var(--color-navy-50);
+  border: var(--border-width) solid var(--color-navy-100);
+  border-radius: var(--radius-sm);
+  color: var(--color-navy-700);
+  font-weight: var(--font-weight-semibold);
+}
+
+.announcement__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-snug);
+}
+
+.announcement__title a {
+  color: var(--color-navy-800);
+  text-decoration: none;
+}
+
+.announcement__title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement__summary {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* ---------------------------------------------------------- Quick links */
+
+.quick-link__icon {
+  margin: 0 0 var(--space-3);
+  color: var(--color-navy-800);
+}
+
+.quick-link .card__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-link .card__body a {
+  margin-top: auto;
+  font-weight: var(--font-weight-semibold);
+}

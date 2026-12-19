@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Public layout shell
+   ========================================================================== */
+
+.public-layout {
+  display: flex;
+  flex-direction: column;
+  /* Keeps the footer at the bottom on short pages such as the 404. */
+  min-height: 100vh;
+  background-color: var(--color-bg-surface);
+}
+
+.public-layout__main {
+  flex: 1;
+}
+
+/* Standard page wrapper for inner pages: white content area, bordered,
+   sitting on the grey page surface. */
+.page {
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.page__header {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-width-thick) solid var(--color-navy-800);
+}
+
+.page__title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+@media (min-width: 768px) {
+  .page__title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+.page__lead {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+.page__meta {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* A white panel for content sitting on the grey surface. */
+.panel {
+  padding: var(--space-6);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: var(--space-8);
+  }
+}
+
+.panel--tight {
+  padding: var(--space-5);
+}

@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Tabs
+   ========================================================================== */
+
+.tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  border-bottom: var(--border-width-thick) solid var(--color-border);
+}
+
+.tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  background: none;
+  border: 0;
+  /* The active marker is a solid rule, drawn over the list border. */
+  border-bottom: var(--border-accent) solid transparent;
+  margin-bottom: calc(-1 * var(--border-width-thick));
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tabs__tab:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-navy-800);
+}
+
+.tabs__tab.is-active {
+  border-bottom-color: var(--color-navy-800);
+  color: var(--color-navy-800);
+}
+
+.tabs__count {
+  display: inline-block;
+  min-width: 1.5rem;
+  padding: 0 var(--space-1);
+  background-color: var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.tabs__tab.is-active .tabs__count {
+  background-color: var(--color-navy-800);
+  color: var(--color-text-inverse);
+}
+
+.tabs__panel {
+  padding-top: var(--space-6);
+}
+
+.tabs__panel:focus-visible {
+  outline-offset: -3px;
+}

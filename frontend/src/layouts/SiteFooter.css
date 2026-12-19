@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Site footer
+   ========================================================================== */
+
+.site-footer {
+  margin-top: auto;
+  padding-top: var(--space-10);
+  background-color: var(--color-navy-800);
+  border-top: var(--border-accent) solid var(--color-gold-500);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-base);
+}
+
+.site-footer a {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover {
+  color: var(--color-gold-500);
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* ------------------------------------------------------------- Identity */
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: var(--border-width) solid var(--color-navy-600);
+}
+
+@media (min-width: 900px) {
+  .site-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-footer__identity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.site-footer__seal {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+}
+
+.site-footer__name {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+}
+
+.site-footer__office {
+  margin: var(--space-1) 0 0;
+  color: var(--color-navy-100);
+  font-size: var(--font-size-sm);
+}
+
+/* -------------------------------------------------------------- Contact */
+
+.site-footer__contact {
+  font-style: normal;
+}
+
+.site-footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  max-width: none;
+}
+
+.site-footer__contact-item svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-gold-500);
+}
+
+.site-footer__hours-note {
+  color: var(--color-navy-100);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------------------------------------------------------- Link groups */
+
+.site-footer__links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 600px) {
+  .site-footer__links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.site-footer__heading {
+  margin: 0 0 var(--space-3);
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.site-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__list li {
+  margin-bottom: var(--space-2);
+}
+
+.site-footer__link {
+  font-size: var(--font-size-sm);
+}
+
+/* --------------------------------------------------------------- Bottom */
+
+.site-footer__bottom {
+  padding-block: var(--space-5);
+  border-top: var(--border-width) solid var(--color-navy-600);
+}
+
+.site-footer__copyright,
+.site-footer__statement {
+  margin: 0;
+  max-width: none;
+  color: var(--color-navy-100);
+  font-size: var(--font-size-sm);
+}
+
+.site-footer__statement {
+  margin-top: var(--space-2);
+}

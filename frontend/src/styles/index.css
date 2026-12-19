@@ -1,0 +1,12 @@
+/* ==========================================================================
+   DEPDev Region IX - stylesheet entry point
+   --------------------------------------------------------------------------
+   Order matters: tokens define the variables everything else consumes,
+   base sets document defaults, layout provides structure, print overrides
+   last. Component styles are imported by their own components.
+   ========================================================================== */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./print.css";

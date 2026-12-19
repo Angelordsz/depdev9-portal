@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Table
+   ========================================================================== */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-raised);
+  /* Momentum scrolling on touch devices. */
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  min-width: 42rem; /* below this the columns become unreadable; scroll instead */
+  font-size: var(--font-size-base);
+}
+
+.table__caption {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+.table thead th {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-gray-100);
+  border-bottom: var(--border-width-thick) solid var(--color-navy-800);
+  color: var(--color-navy-800);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.table tbody th,
+.table tbody td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Zebra striping aids tracking across wide indicator rows. */
+.table tbody tr:nth-child(even) {
+  background-color: var(--color-gray-50);
+}
+
+.table tbody tr:hover {
+  background-color: var(--color-navy-50);
+}
+
+.table tfoot td {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-gray-100);
+  border-top: var(--border-width-thick) solid var(--color-border);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Numeric columns align right and use tabular figures so digits line up. */
+.table .is-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table .is-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table .is-compact {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- Sorting */
+
+.table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+
+.table__sort--right {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.table__sort:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.table__sort-icon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.table__sort.is-active .table__sort-icon {
+  color: var(--color-navy-800);
+}
+
+/* Row-level action links sit together without wrapping. */
+.table__actions {
+  display: inline-flex;
+  gap: var(--space-3);
+  justify-content: flex-end;
+}

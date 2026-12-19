@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Print - records, indicator tables and forms must print as clean documents
+   --------------------------------------------------------------------------
+   Staff print validated indicator records and attach them to reports, so
+   printing is a real output format here, not an afterthought.
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  /* Interface chrome carries no meaning on paper. */
+  .site-header,
+  .site-footer,
+  .top-bar,
+  .main-nav,
+  .mobile-nav,
+  .skip-link,
+  .breadcrumb,
+  .portal-sidebar,
+  .portal-topbar,
+  .pagination,
+  .filter-bar,
+  .modal-backdrop,
+  .u-no-print {
+    display: none !important;
+  }
+
+  .portal-layout__main,
+  .portal-layout__content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* The print header is hidden on screen and only appears on paper, so a
+     printed record identifies its source agency and date. */
+  .print-header {
+    display: block !important;
+    margin-bottom: 12pt;
+    padding-bottom: 6pt;
+    border-bottom: 1pt solid #000000;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none;
+  }
+
+  /* Expand real destinations, but not in-page or JS-driven links. */
+  .content a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  th,
+  td {
+    padding: 4pt 6pt !important;
+    border: 0.5pt solid #000000 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  thead {
+    display: table-header-group; /* repeat headers across pages */
+  }
+
+  tr,
+  img,
+  .card,
+  .panel {
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  /* Status is colour-coded on screen; on paper it must still read. */
+  .badge {
+    border: 0.5pt solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .card,
+  .panel {
+    border: 0.5pt solid #000000 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Hidden on screen, shown only by the print rules above. */
+.print-header {
+  display: none;
+}

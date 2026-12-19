@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Button
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  /* 44px minimum target: these forms are used on tablets in the field. */
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------- Variants */
+
+.btn--primary {
+  background-color: var(--color-navy-800);
+  border-color: var(--color-navy-800);
+  color: var(--color-text-inverse);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--color-navy-600);
+  border-color: var(--color-navy-600);
+}
+
+.btn--primary:active:not(:disabled) {
+  background-color: var(--color-navy-900);
+}
+
+.btn--secondary {
+  background-color: var(--color-white);
+  border-color: var(--color-navy-800);
+  color: var(--color-navy-800);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: var(--color-navy-50);
+}
+
+.btn--danger {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-text-inverse);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background-color: #961d13;
+  border-color: #961d13;
+}
+
+.btn--subtle {
+  background-color: var(--color-white);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
+.btn--subtle:hover:not(:disabled) {
+  background-color: var(--color-gray-100);
+  color: var(--color-text);
+}
+
+.btn--link {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  color: var(--color-link);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn--link:hover:not(:disabled) {
+  color: var(--color-link-hover);
+}
+
+/* ---------------------------------------------------------------- Sizes */
+
+.btn--sm {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--font-size-md);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------- States */
+
+.btn:disabled {
+  background-color: var(--color-gray-200);
+  border-color: var(--color-gray-400);
+  /* 4.6:1 on the disabled fill - still legible, clearly inactive. */
+  color: var(--color-gray-600);
+}
+
+.btn--link:disabled {
+  background: none;
+  border-color: transparent;
+  text-decoration: none;
+}
+
+/* A row of buttons: consistent spacing wherever actions appear. */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.btn-group--end {
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .btn-group--stack .btn {
+    width: 100%;
+  }
+}

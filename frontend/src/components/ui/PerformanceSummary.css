@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Performance summary - band breakdown and filter
+   ========================================================================== */
+
+.perf {
+  /* Band colours are declared here so the ring, the swatches and the row
+     badges can never drift apart. All four pass AA as text on white. */
+  --perf-above: #0f7a4d;
+  --perf-on: #1b4e9b;
+  --perf-below: #b45309;
+  --perf-no-data: #5c6672;
+
+  padding: var(--space-5);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-top: var(--border-accent) solid var(--color-navy-800);
+  border-radius: var(--radius-md);
+}
+
+.perf__heading {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ----------------------------------------------------------------- Ring
+   Decorative: the counts in the list below carry the same information. */
+
+.perf__chart {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.perf__ring {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  /* A thin rim keeps the lightest segment from bleeding into the panel. */
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.perf__ring-hole {
+  position: absolute;
+  inset: 24%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-raised);
+  border-radius: 50%;
+}
+
+.perf__ring-value {
+  color: var(--color-navy-800);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.perf__ring-label {
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* --------------------------------------------------------------- Filter */
+
+.perf__filter {
+  margin: 0;
+}
+
+.perf__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  /* Comfortable target without making the panel tall. */
+  min-height: 40px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.perf__option:hover {
+  background-color: var(--color-gray-100);
+}
+
+.perf__radio {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--color-navy-800);
+  cursor: pointer;
+}
+
+.perf__radio:disabled {
+  cursor: not-allowed;
+}
+
+/* The row dims only when its band has no records to show. */
+.perf__radio:disabled ~ .perf__option-label,
+.perf__radio:disabled ~ .perf__count {
+  color: var(--color-text-muted);
+}
+
+.perf__swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.perf__swatch--above { background-color: var(--perf-above); }
+.perf__swatch--on { background-color: var(--perf-on); }
+.perf__swatch--below { background-color: var(--perf-below); }
+.perf__swatch--no-data { background-color: var(--perf-no-data); }
+
+.perf__swatch--all {
+  background-color: transparent;
+  border: var(--border-width) solid var(--color-border-strong);
+}
+
+.perf__option-label {
+  flex: 1;
+  font-size: var(--font-size-sm);
+}
+
+.perf__share {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  /* Fixed width so the counts stay in a straight column. */
+  min-width: 2.75rem;
+  text-align: right;
+}
+
+.perf__count {
+  min-width: 1.75rem;
+  color: var(--color-navy-800);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.perf__note {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* On paper the ring usually drops out with other background graphics, and
+   the filter controls mean nothing, so only the counts are printed. */
+@media print {
+  .perf__ring,
+  .perf__radio,
+  .perf__swatch {
+    display: none !important;
+  }
+
+  .perf {
+    border: 0.5pt solid #000000 !important;
+  }
+}
+
+/* --------------------------------------------- Read-only breakdown
+   Used where the bands are shown as figures rather than as a filter. */
+
+.perf__breakdown {
+  margin: 0;
+}
+
+.perf__option--static {
+  cursor: default;
+}
+
+.perf__option--static:hover {
+  background-color: transparent;
+}
+
+.perf__option--static dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.perf__option--static dd {
+  margin: 0;
+}

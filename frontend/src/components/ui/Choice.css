@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Checkbox and radio
+   ========================================================================== */
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  /* Keeps the whole row within a comfortable tap target. */
+  min-height: 44px;
+  padding-block: var(--space-2);
+}
+
+.choice__input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  /* Aligns the box with the first line of label text. */
+  margin: 0.1875rem 0 0;
+  accent-color: var(--color-navy-800);
+  border: var(--border-width) solid var(--color-border-strong);
+  cursor: pointer;
+}
+
+.choice__input:disabled {
+  cursor: not-allowed;
+}
+
+.choice__label {
+  cursor: pointer;
+  /* The label fills the row so the entire line is clickable. */
+  flex: 1;
+}
+
+.choice__input:disabled + .choice__label {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.choice__text {
+  display: block;
+  color: var(--color-text);
+}
+
+.choice__hint {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ----------------------------------------------------------------- Group */
+
+.choice-group {
+  margin-bottom: var(--space-5);
+}
+
+.choice-group__legend {
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.choice-group__hint {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.choice-group__options--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.choice-group--error {
+  padding-left: var(--space-4);
+  border-left: var(--border-accent) solid var(--color-error);
+}

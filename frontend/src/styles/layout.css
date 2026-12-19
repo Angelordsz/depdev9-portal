@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Layout - container, 12-column grid, section rhythm, stacks
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  /* 16px gutter at 360px keeps content clear of the screen edge. */
+  padding-inline: var(--space-4);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+/* Header bands: wider than the reading column, with a larger side gutter on
+   big screens so the seal and emblems sit close to the page edges. */
+.container--header {
+  max-width: var(--container-header);
+}
+
+@media (min-width: 1280px) {
+  .container--header {
+    padding-inline: var(--space-10);
+  }
+}
+
+.container--flush {
+  padding-inline: 0;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* ------------------------------------------------------------------ Grid
+   Mobile first: everything is one column until 768px. Column spans are
+   only applied from 768px up, which is what keeps 360px free of any
+   horizontal scrolling. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+.grid--tight {
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .col-1  { grid-column: span 1; }
+  .col-2  { grid-column: span 2; }
+  .col-3  { grid-column: span 3; }
+  .col-4  { grid-column: span 4; }
+  .col-5  { grid-column: span 5; }
+  .col-6  { grid-column: span 6; }
+  .col-7  { grid-column: span 7; }
+  .col-8  { grid-column: span 8; }
+  .col-9  { grid-column: span 9; }
+  .col-10 { grid-column: span 10; }
+  .col-11 { grid-column: span 11; }
+  .col-12 { grid-column: span 12; }
+}
+
+/* Between 768 and 1024 most 3-across rows read better as 2-across. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .col-md-6 { grid-column: span 6; }
+  .col-md-12 { grid-column: span 12; }
+}
+
+/* ------------------------------------------------------------- Sections */
+.section {
+  padding-block: var(--space-10);
+}
+
+.section--tight {
+  padding-block: var(--space-8);
+}
+
+.section--surface {
+  background-color: var(--color-bg-surface);
+}
+
+.section--bordered {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--space-12);
+  }
+}
+
+/* A section heading with the institutional gold rule beneath it. */
+.section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-width-thick) solid var(--color-navy-800);
+}
+
+.section__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.section__link {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- Utilities
+   Deliberately few. Anything used more than a handful of times belongs in
+   a component file instead. */
+.stack > * + * {
+  margin-top: var(--space-4);
+}
+
+.stack--tight > * + * {
+  margin-top: var(--space-2);
+}
+
+.stack--loose > * + * {
+  margin-top: var(--space-6);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.u-text-muted { color: var(--color-text-muted); }
+.u-text-sm { font-size: var(--font-size-sm); }
+.u-mb-0 { margin-bottom: 0; }
+.u-mt-0 { margin-top: 0; }
+.u-measure { max-width: var(--measure); }
+.u-nowrap { white-space: nowrap; }
+.u-tabular { font-variant-numeric: tabular-nums; }

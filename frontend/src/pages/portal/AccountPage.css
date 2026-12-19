@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Account page
+   ========================================================================== */
+
+.account {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .account {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+/* -------------------------------------------------------------- Identity */
+
+.account__identity {
+  padding: var(--space-5);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-top: var(--border-accent) solid var(--color-navy-800);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.account__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-3);
+  background-color: var(--color-navy-800);
+  border-radius: var(--radius-md);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.account__name {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.account__role {
+  margin: var(--space-1) 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Values an administrator controls, shown but not editable. */
+.account__fixed {
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+  text-align: left;
+}
+
+.account__fixed dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.account__fixed dd {
+  margin: 2px 0 var(--space-3);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.account__note {
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------- Panels */
+
+.account__panels {
+  padding: var(--space-5);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 768px) {
+  .account__panels {
+    padding: var(--space-6);
+  }
+}
+
+.account__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  font-size: var(--font-size-lg);
+}
+
+/* --------------------------------------------------------- Agency identity */
+
+.account__logo {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto var(--space-3);
+  object-fit: contain;
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+
+.account__full {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+}
+
+.account__intro {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-secondary);
+}
+
+/* ------------------------------------------------------------ Logo panel */
+
+.logo-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .logo-panel {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+.logo-panel__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: var(--space-4);
+  background-color: var(--color-gray-50);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.logo-panel__preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.logo-panel__empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.logo-panel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* The upload control is a label driving a hidden file input, so it needs
+   the focus ring the input would otherwise carry. */
+.logo-panel__controls .btn {
+  cursor: pointer;
+}
+
+#agency-logo:focus-visible + label {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.logo-panel__hint {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

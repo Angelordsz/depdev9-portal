@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Combobox - searchable single-select
+   ========================================================================== */
+
+.combobox {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.combobox__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.combobox__hint {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.combobox__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.combobox__input {
+  /* Room for the clear and chevron buttons stacked at the right edge. */
+  padding-right: calc(var(--space-10) + var(--space-2));
+  text-overflow: ellipsis;
+}
+
+.combobox__clear,
+.combobox__toggle {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.combobox__clear {
+  right: calc(var(--space-6) + var(--space-2));
+}
+
+.combobox__clear:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.combobox__toggle {
+  right: var(--space-2);
+  pointer-events: auto;
+}
+
+/* ----------------------------------------------------------- Option list */
+
+.combobox__list {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  max-height: 16rem;
+  margin: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  /* One of the few shadows in this system: the list genuinely floats over
+     the content beneath it. */
+  box-shadow: var(--shadow-dropdown);
+  list-style: none;
+}
+
+.combobox__list[hidden] {
+  display: none;
+}
+
+.combobox__option {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* The active option is the keyboard cursor; the selected one is the
+   current value. They are shown differently so both stay readable. */
+.combobox__option.is-active {
+  background-color: var(--color-navy-800);
+  color: var(--color-text-inverse);
+}
+
+.combobox__option.is-selected {
+  font-weight: var(--font-weight-semibold);
+}
+
+.combobox__option.is-selected::after {
+  content: " ✓";
+}
+
+.combobox__empty {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media print {
+  .combobox {
+    display: none;
+  }
+}

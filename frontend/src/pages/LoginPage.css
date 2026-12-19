@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Staff sign-in
+   ========================================================================== */
+
+.signin {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .signin {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.signin__panel {
+  padding: var(--space-6);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  border-top: var(--border-accent) solid var(--color-navy-800);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 768px) {
+  .signin__panel {
+    padding: var(--space-8);
+  }
+}
+
+.signin__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-xl);
+}
+
+.signin__intro {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-secondary);
+}
+
+.signin__form {
+  margin-bottom: var(--space-5);
+}
+
+.signin__help {
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ------------------------------------------------- Demonstration accounts
+   Marked out as temporary: it disappears with the mock auth service. */
+
+.signin__demo {
+  padding: var(--space-5);
+  background-color: var(--color-warning-bg);
+  border: var(--border-width) solid var(--color-warning-border);
+  border-left: var(--border-accent) solid var(--color-warning);
+  border-radius: var(--radius-md);
+}
+
+.signin__demo-heading {
+  margin-bottom: var(--space-2);
+  color: var(--color-warning);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.signin__demo-note {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.signin__demo-list {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.signin__demo-list dt {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.signin__demo-list dd {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.signin__demo-list dd:last-child {
+  margin-bottom: 0;
+}

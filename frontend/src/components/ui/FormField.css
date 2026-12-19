@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Form field - label, hint, control, error
+   ========================================================================== */
+
+.field {
+  margin-bottom: var(--space-5);
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* "(required)" and "(optional)" are stated in words rather than relying on
+   a bare asterisk, which is not self-explanatory to every reader. */
+.field__required {
+  color: var(--color-error);
+  font-weight: var(--font-weight-regular);
+}
+
+.field__optional {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.field__hint {
+  margin: 0 0 var(--space-2);
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* A leading marker so the error does not depend on colour alone. */
+.field__error::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: var(--color-error);
+  border-radius: 50%;
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* --------------------------------------------------------- Shared control
+   Every text-like control shares one box so spacing and behaviour are
+   identical across the whole portal. */
+.control {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  transition: border-color var(--transition-fast);
+}
+
+.control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.control:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--color-gray-800);
+}
+
+.control:focus-visible {
+  border-color: var(--color-navy-800);
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: var(--border-width-thick);
+}
+
+.control:disabled {
+  background-color: var(--color-gray-200);
+  border-color: var(--color-gray-400);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.control:read-only:not(:disabled) {
+  background-color: var(--color-gray-50);
+}
+
+.control--textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Native select keeps its own arrow; only the box is restyled so the
+   control still looks and behaves like a select in every browser. */
+.control--select {
+  padding-right: var(--space-8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231F2937' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Field widths for short, known-length inputs. */
+.field--sm .control { max-width: 12rem; }
+.field--md .control { max-width: 24rem; }
+
+/* Two fields side by side from tablet up. */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .field-row--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}

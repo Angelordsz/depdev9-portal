@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Notification bell
+   ========================================================================== */
+
+.notify {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.notify__button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-navy-800);
+}
+
+.notify__button:hover {
+  background-color: var(--color-navy-50);
+}
+
+/* The count sits on the bell. It is aria-hidden because the button's
+   accessible name already states it in words. */
+.notify__count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background-color: var(--color-error);
+  border: 2px solid var(--color-white);
+  border-radius: 10px;
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ----------------------------------------------------------------- Panel */
+
+.notify__panel {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  top: calc(100% + var(--space-2));
+  right: 0;
+  width: min(24rem, calc(100vw - var(--space-8)));
+  max-height: 26rem;
+  overflow-y: auto;
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.notify__panel[hidden] {
+  display: none;
+}
+
+.notify__head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-gray-100);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.notify__title {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.notify__empty {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.notify__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notify__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.notify__item + .notify__item {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* Unread is marked by a tinted row and a left bar, not by colour alone -
+   the accessible name also carries "(unread)". */
+.notify__item.is-unread {
+  background-color: var(--color-navy-50);
+  box-shadow: inset var(--border-accent) 0 0 0 var(--color-navy-600);
+}
+
+.notify__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gray-200);
+  color: var(--color-text-secondary);
+}
+
+.notify__icon--approved {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.notify__icon--returned,
+.notify__icon--revision {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.notify__icon--reminder {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.notify__icon--submission,
+.notify__icon--pending {
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.notify__body {
+  min-width: 0;
+}
+
+.notify__item-title {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+.notify__message {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.notify__date {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

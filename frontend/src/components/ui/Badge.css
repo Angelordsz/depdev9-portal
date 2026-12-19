@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Badge / status tag
+   ========================================================================== */
+
+.badge {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border: var(--border-width) solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge--approved {
+  background-color: var(--status-approved-bg);
+  color: var(--status-approved-fg);
+}
+
+.badge--submitted {
+  background-color: var(--status-submitted-bg);
+  color: var(--status-submitted-fg);
+}
+
+.badge--review {
+  background-color: var(--status-review-bg);
+  color: var(--status-review-fg);
+}
+
+.badge--returned {
+  background-color: var(--status-returned-bg);
+  color: var(--status-returned-fg);
+}
+
+.badge--draft {
+  background-color: var(--status-draft-bg);
+  color: var(--status-draft-fg);
+}

@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Data entry - the focal person's assigned indicators
+   ========================================================================== */
+
+/* Shared portal page furniture. */
+.portal-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-width-thick) solid var(--color-navy-800);
+}
+
+.portal-page__title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.portal-page__lead {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.portal-page__control {
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------ Entry list */
+
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  margin: 0;
+  padding: var(--space-5);
+  background-color: var(--color-bg-raised);
+  border: var(--border-width) solid var(--color-border);
+  /* A left bar carries the record's state, so the list can be scanned
+     without reading every badge. */
+  border-left: var(--border-accent) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.entry--not_encoded { border-left-color: var(--color-gray-500); }
+.entry--pending { border-left-color: var(--color-warning); }
+.entry--returned { border-left-color: var(--color-error); }
+.entry--approved { border-left-color: var(--color-success); }
+
+.entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.entry__identity {
+  min-width: 0;
+}
+
+.entry__ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+.entry__name {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-snug);
+}
+
+.entry__outcome {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.entry__toggle {
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------- Assigned values (read-only) */
+
+.entry__assigned {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4);
+  background-color: var(--color-gray-50);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 768px) {
+  .entry__assigned {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.entry__assigned dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.entry__assigned dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry__target {
+  color: var(--color-navy-800);
+}
+
+.entry__actual {
+  color: var(--color-navy-800);
+}
+
+.entry__validated {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ----------------------------------------------------------- Entry panel */
+
+.entry__panel {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.entry__panel[hidden] {
+  display: none;
+}
+
+/* The alert inside a row should not carry the page-level bottom margin. */
+.entry .alert {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+}
